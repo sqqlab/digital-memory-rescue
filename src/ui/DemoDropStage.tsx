@@ -8,45 +8,45 @@ interface DemoDropStageProps {
 const SAMPLE_FILES = [
   {
     name: 'Photo Database',
-    sub: 'Original filenames & albums',
+    sub: 'Names & albums',
     kind: 'db' as const,
-    status: 'Reading album index…',
-    result: '6 original names matched',
+    status: 'Reading index…',
+    result: '6 names matched',
   },
   {
     name: 'F00 / T149.ithmb',
-    sub: 'Unreadable cache file',
+    sub: 'Hidden cache',
     kind: 'ithmb' as const,
-    status: 'Unwrapping image…',
+    status: 'Unwrapping…',
     result: 'QQ截图20121215210001.jpg',
   },
   {
     name: 'F18 / T116.ithmb',
-    sub: 'Unreadable cache file',
+    sub: 'Hidden cache',
     kind: 'ithmb' as const,
-    status: 'Unwrapping image…',
+    status: 'Unwrapping…',
     result: 'b21c8701a18b87d6.jpg',
   },
   {
     name: 'F27 / T176.ithmb',
-    sub: 'Unreadable cache file',
+    sub: 'Hidden cache',
     kind: 'ithmb' as const,
-    status: 'Unwrapping image…',
+    status: 'Unwrapping…',
     result: 'summer_2009_rooftop.jpg',
   },
   {
     name: 'F1028_1.ithmb',
-    sub: 'Classic 2007 raw pixels',
+    sub: 'Classic raw pixels',
     kind: 'raw' as const,
-    status: 'Decoding raw pixels…',
+    status: 'Decoding pixels…',
     result: 'classic_ipod_2007.png',
   },
   {
     name: 'mystery_ipod_2005.ithmb',
-    sub: 'Renamed classic file',
+    sub: 'Renamed classic',
     kind: 'mystery' as const,
     status: 'Needs model match…',
-    result: 'Ready for Classic Photo Helper',
+    result: 'Ready for Helper',
   },
 ];
 
@@ -80,7 +80,7 @@ export function DemoDropStage({ onComplete, onCancel }: DemoDropStageProps) {
     };
   }, [phase, onComplete]);
 
-  const handleStartDrop = () => {
+  const handleStartProcess = () => {
     if (phase !== 'ready') return;
     setDecodedCount(0);
     setPhase('dropping');
@@ -89,7 +89,7 @@ export function DemoDropStage({ onComplete, onCancel }: DemoDropStageProps) {
   return (
     <section
       className={`empty-light-table demo-drop-stage phase-${phase}`}
-      aria-label="Interactive Demo Folder Drop Preview"
+      aria-label="Interactive Demo Sample Folder Preview"
     >
       <div className="demo-stage-header">
         <span className="demo-pill">Demo Mode</span>
@@ -103,20 +103,21 @@ export function DemoDropStage({ onComplete, onCancel }: DemoDropStageProps) {
           {phase === 'ready'
             ? 'See how messy iPod cache files become viewable photos'
             : phase === 'dropping'
-              ? 'Dropping Sample iPod Photo Cache onto the Light Table…'
+              ? 'Loading Sample iPod Photo Cache onto the Light Table…'
               : 'Developing your sample iPod photos in browser memory…'}
         </h1>
         <p className="empty-desc">
           {phase === 'ready'
-            ? 'Inside an old iPod Photo Cache folder, your pictures are hidden as unreadable .ithmb files. Click below to drop this sample folder and watch them come back to life.'
+            ? 'Inside an old iPod Photo Cache folder, your pictures are hidden as unreadable .ithmb files. Click below to process this sample folder and watch them come back to life.'
             : 'Reading the Photo Database, unwrapping hidden JPEG caches, and decoding raw classic iPod pixels locally.'}
         </p>
       </div>
 
       <div className={`demo-folder-card ${phase === 'dropping' ? 'is-dropping' : ''}`}>
-        <div className="demo-folder-bar">
-          <div className="mac-folder-icon" aria-hidden="true" />
+        <div className="demo-folder-hero">
+          <div className="mac-folder-icon large" aria-hidden="true" />
           <div className="demo-folder-meta">
+            <span className="demo-folder-kicker">Sample Folder Ready</span>
             <strong>Sample iPod Photo Cache</strong>
             <span>Photo Database + 7 hidden .ithmb files · 8 photos inside</span>
           </div>
@@ -127,34 +128,39 @@ export function DemoDropStage({ onComplete, onCancel }: DemoDropStageProps) {
           )}
         </div>
 
-        <div className="demo-file-grid">
-          {SAMPLE_FILES.map((item, idx) => {
-            const isDone = phase === 'developing' && idx < decodedCount;
-            const isWorking = phase === 'developing' && idx === decodedCount;
-            return (
-              <div
-                key={item.name}
-                className={`demo-file-chip kind-${item.kind} ${isDone ? 'done' : ''} ${isWorking ? 'working' : ''}`}
-              >
-                <div className="demo-file-chip-top">
-                  <span className="demo-file-icon" aria-hidden="true">
-                    {isDone ? '✓' : item.kind === 'db' ? 'DB' : '.ithmb'}
-                  </span>
-                  <span className="demo-file-name">{item.name}</span>
+        <div className="demo-contents-section">
+          <div className="demo-contents-label">
+            {phase === 'ready' ? 'What is inside this folder' : 'Decoding files inside'}
+          </div>
+          <div className="demo-file-grid">
+            {SAMPLE_FILES.map((item, idx) => {
+              const isDone = phase === 'developing' && idx < decodedCount;
+              const isWorking = phase === 'developing' && idx === decodedCount;
+              return (
+                <div
+                  key={item.name}
+                  className={`demo-file-chip kind-${item.kind} ${isDone ? 'done' : ''} ${isWorking ? 'working' : ''}`}
+                >
+                  <div className="demo-file-chip-top">
+                    <span className="demo-file-icon" aria-hidden="true">
+                      {isDone ? '✓' : item.kind === 'db' ? 'DB' : '.ithmb'}
+                    </span>
+                    <span className="demo-file-name">{item.name}</span>
+                  </div>
+                  <div className="demo-file-sub">
+                    {isDone ? item.result : isWorking ? item.status : item.sub}
+                  </div>
                 </div>
-                <div className="demo-file-sub">
-                  {isDone ? item.result : isWorking ? item.status : item.sub}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {phase === 'ready' ? (
         <div className="empty-actions">
-          <button type="button" className="mac-aqua-primary" onClick={handleStartDrop}>
-            <span>↓ Drop Sample Folder &amp; Recover Photos</span>
+          <button type="button" className="mac-aqua-primary" onClick={handleStartProcess}>
+            <span>Process Sample Folder</span>
           </button>
           <button type="button" className="aqua-resin-btn" onClick={onCancel}>
             Cancel
