@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.local
+.review-notes.json
+Screenshot*.png
+tsconfig.tsbuildinfo
+
+# Local-only internal notes, build logs, ADRs & design explorations (kept on disk for interviews, excluded from public GitHub repo)
+changelogs/
+decisions/
+design-explorations/
+knowledge/
+project-documentation/

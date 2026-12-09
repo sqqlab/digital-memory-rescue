@@ -1,0 +1,52 @@
+/* ============================================================================
+   Digital Memory Rescue — Design Tokens (ADR-003)
+   2000s Mac OS X Aqua × Aqua Clarity 35mm Light Table
+   ============================================================================ */
+
+:root {
+  /* Founder's Aqua Clarity Palette */
+  --clear-white: #f6fcfd;
+  --ice: #ddf4f4;
+  --aqua: #9bcfd8;
+  --fresh-green: #cde6ab;
+  --deep-water: #173d49;
+
+  /* Mac OS X Aqua Accent & Surface Tokens */
+  --aqua-primary-top: #62c8eb;
+  --aqua-primary-mid: #2596cb;
+  --aqua-primary-deep: #147cb3;
+  --aqua-primary-low: #2faad9;
+  --aqua-border: #82bec9;
+
+  --chrome-top: #f3f8fa;
+  --chrome-mid: #ddeaef;
+  --chrome-bot: #cfdfe6;
+  --chrome-line: #9ebac7;
+
+  --sidebar-top: #e6f2f6;
+  --sidebar-bot: #ddf0f4;
+  --sidebar-line: #b5d2dd;
+
+  --text-primary: #173d49;
+  --text-secondary: #396675;
+  --text-muted: #5a8290;
+
+  /* 35mm Celluloid Film Strip Tokens */
+  --celluloid-bg: #1a262e;
+  --celluloid-border: #111b22;
+  --celluloid-slot: rgba(8, 14, 19, 0.52);
+  --rebate-ink: #8fd4e4;
+
+  /* Typography */
+  --font-sans: "Lucida Grande", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Elevation */
+  --radius-window: 11px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;
+  --shadow-window:
+    0 28px 66px rgba(17, 52, 68, 0.22),
+    0 4px 14px rgba(17, 52, 68, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
